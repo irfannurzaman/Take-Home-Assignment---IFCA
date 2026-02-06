@@ -1,0 +1,26 @@
+@use "@/styles/variables.scss" as *;
+
+.modalHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+
+    h2 {
+        font-size: 1.75rem;
+        font-weight: 800;
+        color: $secondary-color;
+        margin: 0;
+    }
+}
+
+.modalActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 2.5rem;
+}
+
+.formGroup {
+    margin-bottom: 1.5rem;
+}

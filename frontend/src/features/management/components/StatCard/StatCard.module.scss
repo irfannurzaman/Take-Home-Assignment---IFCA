@@ -1,0 +1,53 @@
+@use "@/styles/variables.scss" as *;
+
+.card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-md;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    cursor: default;
+
+    &.interactive {
+        cursor: pointer;
+    }
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: $shadow-lg;
+        border-color: $secondary-color;
+    }
+
+    .icon {
+        width: 48px;
+        height: 48px;
+        border-radius: $radius-md;
+        background: rgba($secondary-color, 0.1);
+        color: $secondary-color;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .info {
+        display: flex;
+        flex-direction: column;
+
+        .label {
+            font-size: 0.875rem;
+            color: $text-secondary;
+            font-weight: 500;
+        }
+
+        .value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: $text-primary;
+            letter-spacing: -0.02em;
+        }
+    }
+}

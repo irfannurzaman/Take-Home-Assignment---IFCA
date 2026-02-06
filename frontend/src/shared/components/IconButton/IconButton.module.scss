@@ -1,0 +1,65 @@
+.iconButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+// Variants
+.ghost {
+    &:hover {
+        background-color: var(--bg-light);
+        color: var(--text-main);
+    }
+}
+
+.primary {
+    background-color: var(--primary);
+    color: white;
+
+    &:hover {
+        background-color: var(--primary-dark);
+    }
+}
+
+.secondary {
+    background-color: var(--bg-light);
+    color: var(--text-main);
+
+    &:hover {
+        background-color: var(--border);
+    }
+}
+
+.danger {
+    &:hover {
+        background-color: rgba(239, 68, 68, 0.1);
+        color: var(--error);
+    }
+}
+
+// Sizes
+.sm {
+    width: 30px;
+    height: 30px;
+}
+
+.md {
+    width: 36px;
+    height: 36px;
+}
+
+.lg {
+    width: 44px;
+    height: 44px;
+}

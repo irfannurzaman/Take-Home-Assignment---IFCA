@@ -1,0 +1,82 @@
+@use "@/styles/variables.scss" as *;
+
+.tableContainer {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border-radius: $radius-xl;
+    box-shadow: $shadow-sm;
+    border: 1px solid $border-color;
+
+    &.transparent {
+        background: transparent;
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+    }
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    width: 100%;
+
+    th {
+        text-align: left;
+        padding: 1rem 1.5rem;
+        font-size: 0.875rem;
+        font-weight: 700;
+        color: $secondary-color;
+        background: $bg-tertiary;
+        white-space: nowrap;
+
+        // Variant: simple (for reports)
+        &.simple {
+            background: transparent;
+            border-bottom: 2px solid $bg-tertiary;
+            padding: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: $text-secondary;
+            font-size: 0.75rem;
+        }
+    }
+
+    td {
+        padding: 1rem 1.5rem;
+        font-size: 0.9375rem;
+        color: $text-primary;
+        border-bottom: 1px solid $bg-tertiary;
+        vertical-align: middle;
+
+        // Variant: simple
+        &.simple {
+            padding: 1rem;
+            background: transparent;
+        }
+    }
+
+    tbody tr {
+        transition: background 0.2s ease;
+
+        &:last-child td {
+            border-bottom: none;
+        }
+
+        &:hover {
+            background: rgba(248, 250, 252, 0.5);
+        }
+    }
+}
+
+.empty {
+    padding: 3rem 1.5rem;
+    text-align: center;
+    color: $text-secondary;
+    font-style: italic;
+    background: white;
+
+    &.simple {
+        background: transparent;
+    }
+}
