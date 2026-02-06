@@ -12,6 +12,8 @@ import { Button } from '../../../shared/components/Button';
 
 import { AuthService } from '../../auth/api/AuthService';
 import { useManagementData } from '../hooks/useManagementData';
+import { TextInput } from '../../../shared/components/TextInput';
+import { SelectInput } from '../../../shared/components/SelectInput';
 import { Table } from '../../../shared/components/Table/Table';
 import { Message } from '../../../shared/components/Message';
 import { StatCard } from '../components/StatCard/StatCard';
@@ -41,6 +43,11 @@ export const ManagementPage: React.FC = () => {
         products,
         orders,
         reports,
+        uniqueCities,
+        searchQuery,
+        setSearchQuery,
+        cityFilter,
+        setCityFilter,
         isLoading,
         isSubmitting,
         successMessage,
@@ -123,6 +130,31 @@ export const ManagementPage: React.FC = () => {
             </div>
 
             <main className={styles.content}>
+                {/* Filters Section for Customers */}
+                {(activeTab === 'customers') && (
+                    <div className={styles.filterSection} style={{ display: 'flex', gap: '1rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
+                        <div style={{ flex: 1, minWidth: '200px' }}>
+                            <TextInput
+                                label=""
+                                placeholder="Search by name or email..."
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                            />
+                        </div>
+                        <div style={{ width: '200px' }}>
+                            <SelectInput
+                                label=""
+                                value={cityFilter}
+                                onChange={(e) => setCityFilter(e.target.value)}
+                                options={[
+                                    { value: '', label: 'All Cities' },
+                                    ...uniqueCities.map(city => ({ value: city, label: city }))
+                                ]}
+                            />
+                        </div>
+                    </div>
+                )}
+
                 {isLoading ? (
                     <div className={styles.empty}>
                         <div className={styles.loader}></div>

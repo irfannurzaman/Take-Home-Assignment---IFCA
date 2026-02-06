@@ -2,9 +2,9 @@ import api from '../../../shared/api/api-client';
 import { Customer } from '../types/management.types';
 
 export const CustomerService = {
-    async getCustomers(city?: string) {
+    async getCustomers(params?: { city?: string; search?: string }) {
         const response = await api.get<Customer[]>('/customers', {
-            params: { city },
+            params,
         });
         return response.data;
     },

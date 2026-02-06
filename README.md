@@ -89,7 +89,24 @@ The frontend is the user interface of the application.
 - **Data Visualization**: Charts and tables for business insights.
 - **Database**: PostgreSQL with Prisma ORM for efficient data management.
 
-## 🔧 Tech Stack
+## � Screenshots & Demo
+
+### Application Demo
+<!-- Add your video link here, e.g., YouTube or direct file link -->
+[Watch the Demo Video](docs/assets/demo.mp4)
+
+### Dashboard View
+<!-- Add your dashboard screenshot here -->
+![Dashboard Overview](docs/assets/dashboard.png)
+![Dashboard Detail](docs/assets/dashboard-2.png)
+
+### Mobile/Responsive View
+<!-- Add your mobile view screenshot here -->
+![Mobile Layout 1](docs/assets/mobile.png)
+![Mobile Layout 2](docs/assets/mobile-2.png)
+![Mobile Layout 3](docs/assets/mobile-3.png)
+
+## �🔧 Tech Stack
 
 - **Frontend**: React, TypeScript, Vite, SCSS, Lucide React (Icons).
 - **Backend**: NestJS, TypeScript, Prisma, PostgreSQL.

@@ -14,11 +14,21 @@ import {
     Tab
 } from '../types/management.types';
 
+import { useDebounce } from '../../../shared/hooks/useDebounce';
+
 export const useManagementData = (activeTab: Tab) => {
     // Data states
     const [customers, setCustomers] = useState<Customer[]>([]);
     const [products, setProducts] = useState<Product[]>([]);
     const [orders, setOrders] = useState<Order[]>([]);
+
+    // Filter states
+    const [searchQuery, setSearchQuery] = useState('');
+    const [cityFilter, setCityFilter] = useState('');
+    const debouncedSearch = useDebounce(searchQuery, 300);
+
+    // Derived Data
+    const uniqueCities = Array.from(new Set(customers.map(c => c.city))).sort();
 
     // Report states
     const [orderDetails, setOrderDetails] = useState<OrderDetailReport[]>([]);
@@ -34,7 +44,10 @@ export const useManagementData = (activeTab: Tab) => {
         setIsLoading(true);
         try {
             if (activeTab === 'customers') {
-                const data = await CustomerService.getCustomers();
+                const data = await CustomerService.getCustomers({
+                    city: cityFilter,
+                    search: debouncedSearch
+                });
                 setCustomers(data);
             } else if (activeTab === 'products') {
                 const data = await ProductService.getProducts();
@@ -59,7 +72,7 @@ export const useManagementData = (activeTab: Tab) => {
         } finally {
             setIsLoading(false);
         }
-    }, [activeTab]);
+    }, [activeTab, cityFilter, debouncedSearch]);
 
     useEffect(() => {
         fetchData();
@@ -143,6 +156,8 @@ export const useManagementData = (activeTab: Tab) => {
     return {
         // Data
         customers,
+        // rawCustomers removed as it's no longer distinct from customers
+        uniqueCities,
         products,
         orders,
         reports: {
@@ -151,6 +166,12 @@ export const useManagementData = (activeTab: Tab) => {
             categoryRevenue,
             topCustomers
         },
+
+        // Filter Controls
+        searchQuery,
+        setSearchQuery,
+        cityFilter,
+        setCityFilter,
 
         // Status
         isLoading,

@@ -18,7 +18,7 @@ export class CustomerController {
     }
 
     @Get()
-    async findAll(@Query('city') city?: string) {
-        return this.listCustomersUseCase.execute(city);
+    async findAll(@Query('city') city?: string, @Query('search') search?: string) {
+        return this.listCustomersUseCase.execute(city, search);
     }
 }

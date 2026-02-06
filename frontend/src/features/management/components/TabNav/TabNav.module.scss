@@ -1,9 +1,47 @@
 @use "@/styles/variables.scss" as *;
 
+.container {
+    position: relative;
+    width: fit-content;
+    margin-bottom: 1.5rem;
+    z-index: 20;
+
+    @media (max-width: 768px) {
+        width: 100%;
+    }
+}
+
+.mobileToggle {
+    display: none;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: $radius-lg;
+    color: $text-primary;
+    font-weight: 600;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    .activeLabel {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+        display: flex;
+        position: relative; // Ensure z-index works
+        z-index: 30; // Above overlay
+    }
+}
+
 .tabs {
     display: flex;
     gap: 0.75rem;
-    margin-bottom: 1.5rem;
     background: rgba(255, 255, 255, 0.5);
     backdrop-filter: blur(10px);
     padding: 0.5rem;
@@ -24,6 +62,8 @@
         border: none;
         background: transparent;
         cursor: pointer;
+        width: 100%;
+        justify-content: flex-start;
 
         &:hover {
             color: $text-primary;
@@ -35,5 +75,57 @@
             color: white;
             box-shadow: 0 10px 15px -3px rgba(13, 60, 115, 0.2);
         }
+    }
+
+    @media (max-width: 768px) {
+        position: absolute;
+        top: calc(100% + 0.5rem);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0.25rem;
+        padding: 0.5rem;
+        background: white;
+        border-radius: $radius-lg;
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        border: 1px solid $border-color;
+        z-index: 30; // Above overlay
+
+        // Hide by default
+        opacity: 0;
+        transform: translateY(-10px);
+        pointer-events: none;
+        visibility: hidden;
+        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+        &.open {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+            visibility: visible;
+        }
+
+        button {
+            padding: 0.75rem 1rem;
+            border-radius: $radius-md;
+
+            &.active {
+                background: rgba($secondary-color, 0.1);
+                color: $secondary-color;
+                box-shadow: none;
+            }
+        }
+    }
+}
+
+.overlay {
+    display: none;
+
+    @media (max-width: 768px) {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        background: transparent; // Invisible overlay to catch clicks
     }
 }
